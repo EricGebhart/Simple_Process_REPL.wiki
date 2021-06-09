@@ -1,0 +1,65 @@
+# The Data Store, yaml, paths, etc.
+
+The yaml datastore, is actually just a merge, of all the yaml's defined
+by the various modules, and by the core.yaml.
+
+
+Anything from a config file goes into /config, Other stuff goes elsewhere,
+extensions can have their own space within the datastore. It is
+recommended to use the same names as the module name.
+
+## stateful data too.
+
+It is a data structure that was originally the configuration loaded
+from a YAML file. It still is. But it's also where processes and extensions
+can put stateful data that they are keeping track of or using.
+So config, is for stuff you want to define in a file, and you mostly don't change.
+and next to config, you can see them with `ls /` is lots of other stuff.
+
+You can save this config and change it, and load it to change the ways that
+different modules behave, or even how SPR behaves. It's prompt was one of the first
+options to go into the config section.
+
+The yaml datastore is first built from the core of SPR, and then with each import
+that SPR makes.  If you import _mymodule.foo_, spr will also merge _mymodule.foo.yaml.
+into the yaml datastore, and will then execute foo.spr
+It is also possible to embed the yaml in the the spr file with a **'**
+on a line by itself just before the YAML. The YAML should be followed by
+two blank lines, that tells the SPR parser to stop parsing YAML and
+go back to normal.
+
+Truthfully it's probably a waste of time writing this,
+The easiest way to see what is there is to go look.
+Just go into the REPL and have a look around. Use `ls /<path>` and `show <path>`.
+
+A complete configuration file can be generated at any time by saving it with
+_save-config_. Note that this is only the **config** section of the data tree.
+
+The configuration file should be named SPRConfig.yaml and will automatically loaded
+from the runtime directory if it exists. A different name can be specified with
+the `-c` option.  Or the name can be changed in the default section of the configuration.
+
+There are other things in the yaml datastore, each SPR extension can
+also add a structure to the root of the tree to hold the information that
+it cares about.  This is the _state_ part of the structure. The yaml datastore
+is defined by collecting all of the extension modules yaml file and
+merging them together as they are imported.
+
+Yaml files can also be merged directly into the yaml datastore config with load-config.
+
+    `load-config foo.yaml`
+
+Yaml files can be merged directly into the **Root** of the yaml datastore.
+with load-yaml.
+
+    `load-yaml foo.yaml`
+
+Or the last way, just code them like this, in spr.
+```
+'
+foo:
+   bar: 10
+   baz: 20
+
+
+```

@@ -23,7 +23,7 @@ Desirable things, idea's and concepts:
  * What is executed is configurable along with everything about how it is executed.
  * composeable parts
  * consistent, reliable, repeatable.
- * A REPL read eval print loop
+ * A REPL, read eval print loop
  * Simple non-existant syntax
  * Configuration file inheritance in an easy to read format.
  * Easy and automatic generation of help.
