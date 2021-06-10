@@ -2,6 +2,7 @@
 
 ** changing again, because of WITH. **
 
+
 An SPR library/module is a Python module with a python file, a yaml file and
 an spr file. An SPR library project can be created with the
     `new-spr-extension-project` command.
@@ -22,7 +23,6 @@ a command like this.
 This will create a _namespace foo_ within SPR with all the functions listed, 
 as well as whatever is defined in `foo/core.spr`.  The yaml datastore 
 will merge in what ever structure is defined in `foo/core.yaml`. 
-
 
 
 #### How to do it.
