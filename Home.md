@@ -1,55 +1,36 @@
 Welcome to the Simple_Process_REPL wiki!
 
-The Simple Process Repl is a tool to create composeable application process' 
-using the shell, python code and libraries as a backend. 
+The Simple Process Repl is a tool to create highly configurable,
+application process' that are are self documenting,
+easy to create and maintain. 
 
-## Philosophy
+It is a list processor with logging, error handling, integrated help,
+and YAML configuration. It has namespaces and can import any python 
+module. A final application might consist entirely of a YAML 
+configuration file and a pip installable python module.
 
-The intent is to have a tool that allows the easy composition of 
-highly configurable applications with builtin error handling and logging, failures are expected.
+Code is data, data is code.  SPR has no real syntax other than white space,
+the use of /'s for paths.  Which is technically syntax, even if very common.
+Data can be specified using YAML, just like in the configuration files.
 
-The origins of this _logiciel_ is the desire to create a step by process, which is 
-repeatable, and which reports all that happens, expecting some failures to occur.
-It needed to have user interaction dialogs, and to run once, or interactively in
-a loop until someone decides they've done it enough.
-
-Particle.io boards communicating through the _particle-cli_ come and go and are finicky when
-automating a process that works fine at human-terminal interaction speeds. 
-
-Thus, the original pain points of needing composeable parts which are consistent and reliable in their
-behavior along with an interactive way to play with those parts and construct bigger parts.  
-From, that, the list of things to prioritize follows. I doubt that I have cited all of their origins.
-
-Desirable things, idea's and concepts:
- * What is executed is configurable along with everything about how it is executed.
- * composeable parts
- * consistent, reliable, repeatable.
- * A REPL, read eval print loop
- * Simple non-existant syntax
- * Configuration file inheritance in an easy to read format.
- * Easy and automatic generation of help.
- * Easy to extend
- * Transparent integration with python
- * Transparent data store with easy access and manipulation for
-   all uses; configuration data, command line data, internal data, and application data.
- * Code is data, A configuration file might be all that is needed to code an application.
- * Easy to read and reason about
- * As stupid as possible, so that it's evolution is defined by pain points.
- * Features should frequently be almost magical when implemented because the parts are all there.
- * Try not to make it just another lisp.
- * Do we really need _if_?  it'd be easy to make. How would it be used? 
-   would it introduce unessary complexities in the coding patterns ?
- * Do we really need a stack or real variable de-referencing or scope at all ?
- * Does this behavior or feature make things easier or harder to reason about?
+There are a million snippets of python code out there that do just about
+anything. SPR allows you to easily, use, create, and re-use those things,
+Every problem you solve with SPR increases it's capabilities for your 
+next solution. It allows you to grow a composable programming application,
+which can wear many hats, and appear in different ways.
 
 ## What is it ?
 
-It's like glue. SPR fills the gap that python filled back in 1995 when it started
-becoming the glue language of choice.  It's sort of like shell, but simpler, but
-with the power of python too. 
+I don't know!  What do you want it to be ?
+
+It's like glue. Easy configuration, a multitude of ways to execute, and what
+it actually executes could be almost anything. It has built in logging and
+error handling, and the idea of a failed process is just part of a regular
+day. It's easily extensible in every way, Data definitions and use are 
+easy to write.  
 
 The configuration file has the ability of defining new SPR symbol/functions.
-It also has an section for __Exec__ which defines a value for __autoexec__.
+It also has a section for __Exec__ which defines a value for __autoexec__.
 This is what SPR will do, if not told to do something else.
 
 The full conglomerated configuration, The _config_ part of the data store,
@@ -57,11 +38,15 @@ The full conglomerated configuration, The _config_ part of the data store,
 it can also be saved to a file at any time with __save-config__
 Note that it is only necessary to keep the parts that you wish to change or add. 
 
-The way I think of SPR as a manager of two trees, as in tries. Essentially think of a folder
+There is also the ability to load YAML and spr files which can extend SPR
+beyond the configuration. SPR can also import python modules, those modules can
+contain yaml and spr code that will extend spr as well.
+
+The way I think of SPR as a manager of two trees. Essentially think of a folder
 hierarchy in your favorite computer system. There are two here. One was born from
-config files written in YAML.  The other is simply a dictionary of names which hold other names.
-These are the SPR datastore located at / and the SPR Namespaces which are just _here_.
-Currently namespaces are only one level deep.
+config files written in YAML.  The other is simply a dictionary of names which hold other names, - The imported python modules, and any SPR definitions.
+These two trees are the SPR datastore located at / and the SPR Namespaces which are 
+just _here_. Currently namespaces are only one level deep.
 
 ### The Data Store
 The datastore is created from a conglomeration of YAML defined by each of the pieces of SPR.
@@ -93,18 +78,20 @@ If you program particle.io boards, then there are a bunch things that make life
 easier than using the particle-cli directly on the shell commandline.
 Working with a particle board in the SPR REPL is a pleasure.
 
-The REPL has persistent history, and tab completion. Completion might be borked by namespaces at the moment. Basically, _ls_, _show_ and _help_ are your keys to the kingdom.
+The REPL has persistent history, a dot file, that is configured to be in your
+home directory. It also has tab completion. Completion might be borked by namespaces at the moment. Basically, _ls_, _show_ and _help_ are your keys to the kingdom.
 
 I like to `tail -f spr.log` in terminal.
 
 
 ### Introspection
 I really don't like having to dig for stuff, so SPR is really easy to look around in. 
-_ls_, _show_, _help_ and _pyhelp_, show everything there is to see.  
-ls navigates the namespaces which are any path not beginning with  __/__ 
+_ls_, _show_, _help_ and _pyhelp_, everything there is to see.  
+
+ls lists the namespaces which are any path not beginning with  __/__ 
 and also will list the contents of datastore paths which do begin with __/__.
 Show only understands the datastore and the two helps only understand 
-namespaces and functions. 
+namespaces and the symbols in them. 
 
 Data store paths start with __/__. Paths which do not start with __/__ are relative to current
 path on the __With__ stack.  Symbols - ie. do lists, partials, paths, and python functions also start
