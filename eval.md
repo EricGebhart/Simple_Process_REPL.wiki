@@ -78,8 +78,32 @@ baz:
 - cli/msg Goodbye.
 msg: this is my message.
 
+SPR:> pop-with
+
+
+# not in kansas anymore.
+SPR:> with
+/
+-------------------------
+    config                        
+    args                          
+    defaults                      
+    platform                      
+    _with_                        
+    _Root_                        
+    device                        
+    network                       
+    markdown                      
+    readme                        
+    foo     
+
+# The same thing two ways...
 
 SPR:> cli/msg /foo/msg
+this is my message.
+Press any key to continue;
+
+SPR:> with /foo cli/msg
 this is my message.
 Press any key to continue;
 

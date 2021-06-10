@@ -6,13 +6,18 @@ I think of it as a flashlight that I can shine around in the data store tree.
 
  * `with foo`  Will push the path /foo onto the with stack
  * `pop-with`. Will pop the current with.
+ * `pop /_with_`. Will also pop the current with.
+ * `with foo <somefunction>`  Will push /foo, evaluate the function, then pop.
+ * `with foo <somefunction> some/path`  Will push /foo, evaluate the function, 
+    pop the result to some/path and then pop.
+
  * `with` Will show the path and listing of the current _with_.
  * `as/-print-stack` will show the current _with_ stack
- * `as/-show-with` will show the current _with_ tree. 
-    - maybe show with no args should be that.
+ * `ls /_with_` will also show the current _with_ stack
+ * `show` will show the current _with_ tree. 
 
 SPR will automatically bind python function parameters to their corresponding
-values within the _with_. When parameters are provided, SPR will use those
+values from within the _with_. When parameters are provided, SPR will use those
 provided as their positional parameters, and will still build a kwargs map
 from the with if it has more to fill in.
 
@@ -20,9 +25,11 @@ Any inline YAML will automatically merge into the datastore tree at the current
 _with_ location.
 
 If a function has a return value, it will be pushed onto a _results_ stack within
-the _with_.  To move the results _somewhere/else_h `pop results somewhere/else`
+the _with_.  To move the results _somewhere/else_ `pop results somewhere/else`
 
 Paths without a leading / are relative to the setting of the _with_.
+When using set.
+
 
 ```
 SPR:> with /bar
@@ -39,7 +46,7 @@ SPR:> with
 -------------------------
     msg                           
 
-SPR:> as/-show-with
+SPR:> show
 /bar
 ----------------------
 msg: this is my message
@@ -58,6 +65,8 @@ Display a message on the cli and wait for input.
 SPR:> cli/msg
 this is my message
 Press any key to continue;
+
+SPR:> pop-with
 
 ```
 
@@ -155,6 +164,11 @@ SPR:> as/-print-stack
 /readme
 /
 
+SPR:> with foo cli/msg
+This is another message to say hello.
+Press any key to continue;
+
+
 SPR:> with
 /readme
 -------------------------
@@ -231,3 +245,4 @@ SPR:> show  /_with_
 /_with_
 - path: /
   vv: []
+```
