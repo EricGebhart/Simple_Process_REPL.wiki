@@ -16,6 +16,74 @@ They are created with the `def` command.
 _dolist_ commands can be built from other _dolist_ commands and _fptr_ commands.
 _dolist_ commands can be defined in yaml, in python code, or interactively in the REPL.
 
+This was how it was, still is, so if you had two things you wanted to do, they
+both needed to be defined in order to make them into something bigger.
+
+Where before it was necessary to create symbols for everything, now they can
+be listed. Now, it is possible to also define a list of commands using YAML 
+syntax for a list. Which at the REPL looks like this.
+
+```
+SPR:> def foo "my foo" - cli/msg "hello" - cli/msg "goodbye"
+```
+
+But when coded could look like this.
+
+```
+def foo "Say hello and goodbye with prompts"
+    - cli/msg "hello" 
+    - cli/msg "goodbye"
+```
+
+Now this;
+
+```
+def hello "my hello" cli/msg "hello" 
+
+def goodbye "my goodbye" cli/msg "goodbye"
+
+def foo "Say hello and goodbye with prompts"  
+    hello goodbye
+```
+
+Turns into this:
+
+```
+def foo "Say hello and goodbye with prompts"
+    - cli/msg "hello" 
+    - cli/msg "goodbye"
+```
+
+And our name space will be less cluttered.
+
+After being defined, help looks like this.
+
+```
+SPR:> help foo
+
+SPR Help
+=============================================
+
+ foo                 
+--------------
+"Say hello and goodbye with prompts"
+    Type: dolist
+Source:
+- cli/msg "hello"
+- cli/msg "goodbye"
+```
+
+And execution is this;
+
+```
+SPR:> foo
+"hello"
+Press any key to continue;
+"goodbye"
+Press any key to continue;
+```
+
+
 ### function pointers
 _fptr_s can only be created with the repl's import and namespace commands through
 the process of importing a python library into SPR.
