@@ -7,16 +7,33 @@ lets us execute data.
 Because of that, we can create functions. Which, is a current pain point.
 That this works is just magical, it wasn't on purpose.
 
-The pain, is and it was on purpose.  That every step must resolve to
+The pain, is and was on purpose.  That every step must resolve to
 a do-list which ultimately boils down to python functions.
 
-That means that something like `pop results foo` would have to have a name
-like _res-to-foo_ or something, cluttering up namespace.
+That means that something very specific like `pop results foo` would have to have a name
+like _res-to-foo_ or something, cluttering up the namespace with a million
+one liners.
 
 It would be much better to have a single symbol with 2 or more steps. so 
 here we go.  A Magical feature, just works. 
 
-Probably needs some thought and use to see how to polish it up.
+
+## For real.
+
+So a little bit of rearranging, along with the addition of gensyms, we can 
+now define functions using inline yaml syntax.
+
+    def foo "this is a test, to make a function with yaml"
+    '
+    - cli/msg hello
+    - cli/msg gooodbye
+    
+
+Currently, the yaml will be stored in ___gensyms___ with a uuid, the defined
+symbol will have the _gensym_ as it's function which will be looked up and
+executed at runtime. The current gensym/source code  will show up in _ls_ 
+and _show_, as well as in _help_, with varying degrees of transparence.
+
 
 ### Creating functions.
 

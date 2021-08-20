@@ -5,15 +5,15 @@ The __with__ construct in SPR is a bit like a let in lisp or a where in Haskell.
 I think of it as a flashlight that I can shine around in the data store tree.
 
  * `with foo`  Will push the path /foo onto the with stack
- * `pop-with`. Will pop the current with.
- * `pop /_with_`. Will also pop the current with.
+ * `popwith`. Will pop the current with.
+ * `pop /_with_`. Will also pop the current with. 
  * `with foo <somefunction>`  Will push /foo, evaluate the function, then pop.
  * `with foo <somefunction> some/path`  Will push /foo, evaluate the function, 
     pop the result to some/path and then pop.
 
  * `with` Will show the path and listing of the current _with_.
  * `as/-print-stack` will show the current _with_ stack
- * `ls /_with_` will also show the current _with_ stack
+ * `ls /_with_` will also show the current _with_ stack.
  * `show` will show the current _with_ tree. 
 
 SPR will automatically bind python function parameters to their corresponding
