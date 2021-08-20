@@ -1,4 +1,4 @@
-Welcome to the Simple_Process_REPL wiki!
+# Welcome to the Simple_Process_REPL wiki!
 
 The Simple Process Repl is a tool to create highly configurable,
 application process' that are are self documenting,
@@ -53,8 +53,26 @@ The datastore is created from a conglomeration of YAML defined by each of the pi
 Each extension defining it's default values, followed by the core SPR-defaults yaml, followed by SPR-config.YAML
 if found.  A final configuration file can be specified on the cli.
 
+Variables in the data store are accessed like Unix directories. 
+
+```
+set mymsg /config/dialogs/finished
+```
+
 Additionally, any inline YAML found in SPR code will be merged into the data store.
 If a python module has a <module-name>.yaml file, that will also be merged upon import. 
+
+### The with stack
+The with stack is a manual stack which creates scoping by pointing entries at different
+paths in the datastore. When python functions are called, variables which match their
+argument bindings are resolved as used as needed.  __Use nice parameter names!!__
+
+The depth of the resolution can be controlled or turned off.
+It is also possible to run a one-shot function in another place using with.
+
+```
+   with /my/place/over/there do-some-fn
+```
 
 ### Namespaces
 Namespaces are created with the SPR command _namespaces_ and their core purpose is to import python libraries.

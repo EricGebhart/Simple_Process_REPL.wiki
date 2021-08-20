@@ -4,6 +4,9 @@ The __with__ construct in SPR is a bit like a let in lisp or a where in Haskell.
 
 I think of it as a flashlight that I can shine around in the data store tree.
 
+With is also a stack, which by default will be searched for variable resolution
+when calling functions.
+
  * `with foo`  Will push the path /foo onto the with stack
  * `popwith`. Will pop the current with.
  * `pop /_with_`. Will also pop the current with. 
@@ -24,12 +27,32 @@ from the with if it has more to fill in.
 Any inline YAML will automatically merge into the datastore tree at the current
 _with_ location.
 
+This means that it's super easy to add data where you are.
+
+    '
+    msg: This is my new message.
+
+
 If a function has a return value, it will be pushed onto a _results_ stack within
 the _with_.  To move the results _somewhere/else_ `pop results somewhere/else`
 
-Paths without a leading / are relative to the setting of the _with_.
-When using set.
+Paths without a leading **/** are relative to the setting of the _with_.
+When using set. Set also understands a leading **.** in a source to mean 
+local to the with.
 
+    set msg .nomsg
+    
+will set the value of the local nomsg variable to the local msg value.
+
+Because of the stack it is possible to construct a nice environment for
+defaults and other things.
+
+```
+    with /user
+    with /config/timeout
+    with /config/dialogs
+    with /device
+```
 
 ```
 SPR:> with /bar

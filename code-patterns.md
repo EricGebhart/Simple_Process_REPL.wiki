@@ -58,21 +58,54 @@ bq/save
 pop-with
 ```
 
-
-## Possible pattern
-
-I can see that it could be super beneficial to make it so that _with_ can 
-be initialized from another data tree or trees.  So that a configuration
-could be set up, then copied and used when anyone wanted to do that thing.
-
-This is possible already using set. the following would create tree1 as needed
-from a merge of tree1 and tree2 and tree3, it then moves to tree1 and
-adds some yaml which will also be merged into tree1.
+## This works.
 
 ```
-Set tree1 /config/tree2
-Set tree1 /config/tree3
-with tree1
+with /config/timeout
+with /config/dialogs
+with /user
+
+with /testfoo
+
 '
-some: yaml
+msg: this is my message. Hello.
+bar: cli/msg /testfoo/msg
+baz:
+    - cli/msg /testfoo/msg
+    - cli/msg Hello from the middle
+
+
+with /bar
+
+'
+msg: this is bar
+
+
+
+with /baz
+
+'
+nomsg: this is baz
+
+
+
+def foo "this is a test, to make a function with yaml"
+'
+- cli/msg hello
+- cli/msg gooodbye
+
+
+
+def functest "We can make functions with yaml"
+'
+- cli/msg
+- cli/msg Goodbye
+
+cli/msg
 ```
+
+**cli/msg** will find _msg_ in _/bar_  as it looks from 
+
+`/baz -> /bar -> /testfoo -> /user...`
+
+

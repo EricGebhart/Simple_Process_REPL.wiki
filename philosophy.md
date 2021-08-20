@@ -38,7 +38,7 @@ Desirable things, idea's and concepts:
  * Code is data, A configuration file might be all that is needed to code an application.
  * Easy to read and reason about
  * As stupid as possible, so that it's evolution is defined by pain points.
- * Features should frequently be almost magical when implemented because the parts are all there. - sometimes they already work.
+ * Features should frequently be almost magical when implemented because the parts are all there. - sometimes they already work. - see *eval*
  * Try not to make it just another lisp.
  * Do we really need _if_?  it'd be easy to make. How would it be used? 
    would it introduce unessary complexities in the coding patterns ?
