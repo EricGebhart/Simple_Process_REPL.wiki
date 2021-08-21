@@ -37,6 +37,7 @@ If this is as common as it seems it will be, a _partial_ for
 `pop results` would be nice, maybe `result->`.
 
 Here is a bit of help, necessary to understand the rest.
+Notice how the yaml and the signature maps match up.
 ```
 SPR:> help as/load-pkg-resource
 
@@ -99,10 +100,11 @@ pop results html
 
 # view-with and browse-with are handy to have. - they can point where they want.
 # view and browse use the current 'with'...
+
 def view-doc "Display the Readme documentation in an html viewer."
-    web/view-with readme
+    with readme web/view,
 
 def browse-doc "Display the Readme documentation in a browser window."
-    web/browse-with readme
+    with readme web/browse
 ```
 

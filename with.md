@@ -48,11 +48,82 @@ Because of the stack it is possible to construct a nice environment for
 defaults and other things.
 
 ```
-    with /user
-    with /config/timeout
+    with /home
+    with /config/device/waiting
+    with /config/device/handshake
     with /config/dialogs
     with /device
 ```
+
+Here is a simple example showing how variable resolution can scope.
+
+```
+ with stack scoping. cli/msg looks through to find a value for msg.
+# a local _with_ var can be referenced with . as a prefix.
+
+SPR> show
+
+/baz
+nomsg: this is baz
+
+SPR> as/-print-stack
+
+/baz
+/bar
+/testfoo
+/foo
+/home
+/
+
+SPR> cli/msg
+
+this is bar
+Press any key to continue;
+
+SPR> set msg .nomsg
+
+SPR> show
+
+/baz
+msg: this is baz
+nomsg: this is baz
+
+SPR> cli/msg
+
+this is baz
+Press any key to continue;
+
+SPR> set msg /foo/msg
+
+this is my message. Hello.
+
+SPR> show
+
+/baz
+msg: this is my message. Hello.
+nomsg: this is baz
+
+SPR> cli/msg
+
+this is my message. Hello.
+Press any key to continue;
+
+SPR> set foobar /foo
+
+SPR> show
+/baz
+foobar:
+  bar: cli/msg /foo/msg
+  baz:
+  - cli/msg /foo/msg
+  - cli/msg "Hello from the middle"
+  msg: this is my message. Hello.
+msg: this is my message. Hello.
+nomsg: this is baz
+
+```
+
+Another example session..
 
 ```
 SPR:> with /bar

@@ -102,4 +102,35 @@ Working!!!! Deleted bunches of code.
 And 2.0 is out. it works. With is cool, parameter binding is cool, push and pop,
 python code is disappearing.  Functions can be made by eval of a list. cool!!
 
-I need to be able to write a sig-map wherever I want. I think I'll rest a bit after that.
+
+Fri Aug 20 08:03:38 PM EDT 2021
+
+That last one was a few months ago. Got my eyesight back last week.
+
+_With stack_ and scoping works.
+functions defined ala Yaml work.
+They get saved as a uuid/gensym and the dolist just has the gensym as it's 
+its function value.
+
+```
+    def foo "my foo func"
+    '
+    - cli/msg hello
+    - cli/msg goodbye
+```
+
+I've refactored the particle board stuff, it deleted the entire top level python code.
+That was all the real interface in PBR.  The SPR code that replaced it is minimal and
+I think most of it can go away too.
+
+I think with all the new stuff, it's just time to refactor all the modules again.
+Dialogs and cli can be simplified I think. Device needs some love.
+
+I need to see how the code patterns fall out.
+
+Then I can wrap up the PBR stuff.
+
+
+
+
+

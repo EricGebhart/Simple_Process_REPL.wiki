@@ -28,6 +28,24 @@ now define functions using inline yaml syntax.
     - cli/msg hello
     - cli/msg gooodbye
     
+One weirdness, since the yaml sub parser looks for 2 blank lines to end,
+and the regular parser looks for one blank line, we need 3 blank lines between
+to keep the parser from sucking up the next thing. Great if you like whitespace..
+
+
+
+    def foo "this is a test, to make a function with yaml"
+    '
+    - cli/msg hello
+    - cli/msg gooodbye
+
+
+
+    def functest "We can make functions with yaml"
+    '
+    - cli/msg
+    - cli/msg Goodbye
+ 
 
 Currently, the yaml will be stored in ___gensyms___ with a uuid, the defined
 symbol will have the _gensym_ as it's function which will be looked up and
