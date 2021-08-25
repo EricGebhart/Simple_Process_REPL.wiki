@@ -1,25 +1,60 @@
 # The Results Stack
 
-By default the results stack is a _path_ named *\_results\_* and pointing 
-at _results_, which because it does not start with a _/_ is a relative
-path to the current _with_.
-
-```
-SPR:>ls
- ...
- _results_                       Path -->  results
- ...
-
-```
-This _\_results\__path is used internally by SPR to push the results of a function call.
-    
-The resulting behavior is that a results stack will be formed in a _with_ 
+A results stack will be automatically formed as needed in a _with_ 
 path anytime there are results to be had.
 
-The results stack is an example of both a path which moves, and a list/stack.
-Data can be popped to their locations. 
+The results stack will continually grow with results unless they are
+popped. Popping values into their names in the local with is as
+easy as: `pop results some_var_name`
 
-## A more complex code pattern.
+To throw results away, just leave off the destination.
+
+`pop results`
+
+if the results entry is a dictionary then that dictionary can be
+merged directly into the current with path with a destination of '.'.
+
+Here is an example extracted from the particle io library doc.
+_pb/get_ returns a map of id, name and path. Popping to '.'
+causes it to be merged directly into the _/device_ path.
+
+```
+SPR:> pb/get
+Found 1 device connected via serial:
+/dev/ttyACM0 - Boron - e00fce681ef0d2e53379dcf0
+
+
+
+SPR:> show
+/device
+id: ''
+last_id: ''
+name: ''
+path: ''
+results:
+- id: e00fce681ef0d2e53379dcf0
+  name: Boron
+  path: /dev/ttyACM0
+serial: ''
+type: ''
+
+
+SPR:> pop results .
+
+SPR:> show
+/device
+id: e00fce681ef0d2e53379dcf0
+last_id: ''
+name: Boron
+path: /dev/ttyACM0
+results: []
+serial: ''
+type: ''
+```
+
+
+
+## An example
 This is from _core.spr_ and is what configures and creates
 the readme functionality in SPR. The steps it takes are:
 
@@ -38,6 +73,24 @@ If this is as common as it seems it will be, a _partial_ for
 
 Here is a bit of help, necessary to understand the rest.
 Notice how the yaml and the signature maps match up.
+
+The command _as/flat-with_ will show a flattened map
+of all data contained in the with stack.
+
+That data, should match the signatures of the things we
+want to use.  the md/html commands wants *markdown* and
+the browsers want something called *html*.
+
+So put the readme load result into *markdown*,
+run _md/html_, put the result into *html*,
+
+Once done, this works, because browse has an *html* parameter,
+and _/readme_ fulfills that. 
+
+`with /readme web/browse`
+
+
+
 ```
 SPR:> help as/load-pkg-resource
 
