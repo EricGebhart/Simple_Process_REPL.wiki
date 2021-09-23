@@ -7,16 +7,28 @@ I think of it as a flashlight that I can shine around in the data store tree.
 With is also a stack, which by default will be searched for variable resolution
 when calling functions.
 
+The with stack is just a list of paths, They should all begin with /.
+The variable **/_with_path_** points to the current with stack.
+This makes it possible to use **~/_with_path_** for any operations on
+the current __with__ stack.
+The default is **/_with_**.  But it is possible to move it to other places,
+or swap them, since they are just SPR lists. They can be defined in yaml.
+
  * `with foo`  Will push the path /foo onto the with stack
- * `popwith`. Will pop the current with.
- * `pop /_with_`. Will also pop the current with. 
+ * `pop-with`. Will pop the current with.
+ * `pop ~/_with_path_`. Will also pop the current with. 
  * `with foo <somefunction>`  Will push /foo, evaluate the function, then pop.
  * `with foo <somefunction> some/path`  Will push /foo, evaluate the function, 
     pop the result to some/path and then pop.
+    The usual path prefix rules, of '/' and '.' apply. 
+    A '.' indicates to pop the result into that symbol in the invoking _with_ path. 
+    A '/' is an absolute path. 
+    A symbol without a prefix will be created in the excursion _with_ and 
+    left there.
 
  * `with` Will show the path and listing of the current _with_.
  * `as/-print-stack` will show the current _with_ stack
- * `ls /_with_` will also show the current _with_ stack.
+ * `ls ~/_with_path_` will also show the current _with_ stack.
  * `show` will show the current _with_ tree. 
 
 SPR will automatically bind python function parameters to their corresponding
@@ -55,6 +67,21 @@ defaults and other things.
     with /device
 ```
 
+## Patterns
+
+For now, There are with-<ns>, initialize and clear functions in various
+name spaces which set up a desirable _with_ stack and workspace for a given 
+module. From there, using a clean space as a workspace with excursions
+to other paths seems to work really nicely.
+
+The ability to move the stack around is new, so on verra.
+
+
+Initialize is meant to be used once, so is best used in the 
+exec startup hooks. Otherwise the with stack could get unnecessarily deep.
+
+
+## Examples.
 Here is a simple example showing how variable resolution can scope.
 
 ```

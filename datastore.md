@@ -28,6 +28,13 @@ Paths are just like filesystem paths in Unix/Linux.  The namespaces can be
 thought of as one tree, built from imported python code, 
 and the yaml datastore as another tree that is built from YAML.
 
+#### prefix resolution
+
+    * foo - look/set for foo in current with stack.
+    * /foo - look/set for foo at an absolute path.
+    * .foo - look/set for foo specifically and only in the current _with_.
+
+
  * `ls` navigates both trees using paths.
  * `set` uses paths like variable names. getting and putting values in them.
  * `show` uses paths to find what to show.

@@ -1,6 +1,8 @@
 
 #### Path symbols.
 
+## I think these are defunct. There is no need with '~'
+
 Symbols can be defined to represent paths. Those symbols can 
 then be used in other commands, when accessed they will resolve
 to their value.  Here is a sample session which creates some
