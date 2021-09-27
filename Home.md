@@ -10,7 +10,9 @@ module. A final application might consist entirely of a YAML
 configuration file and a pip installable python module.
 
 Code is data, data is code.  SPR has no real syntax other than white space,
-the use of /'s for paths.  Which is technically syntax, even if very common.
+the use of /, .'s for paths.  Which is technically syntax, even if very common.
+__~__ will expand values in place, __`__ will protect them.
+
 Data can be specified using YAML, just like in the configuration files.
 
 There are a million snippets of python code out there that do just about
@@ -21,13 +23,14 @@ which can wear many hats, and appear in different ways.
 
 ## What is it ?
 
-I don't know!  What do you want it to be ?
-
 It's like glue. Easy configuration, a multitude of ways to execute, and what
 it actually executes could be almost anything. It has built in logging and
 error handling, and the idea of a failed process is just part of a regular
 day. It's easily extensible in every way, Data definitions and use are 
 easy to write.  
+
+Configuration is at the foundation, as such, it's super easy to create
+data structures and use them.
 
 The configuration file has the ability of defining new SPR symbol/functions.
 It also has a section for __Exec__ which defines a value for __autoexec__.
@@ -48,6 +51,7 @@ config files written in YAML.  The other is simply a dictionary of names which h
 These two trees are the SPR datastore located at / and the SPR Namespaces which are 
 just _here_. Currently namespaces are only one level deep.
 
+
 ### The Data Store
 The datastore is created from a conglomeration of YAML defined by each of the pieces of SPR.
 Each extension defining it's default values, followed by the core SPR-defaults yaml, followed by SPR-config.YAML
@@ -63,7 +67,7 @@ Additionally, any inline YAML found in SPR code will be merged into the data sto
 If a python module has a <module-name>.yaml file, that will also be merged upon import. 
 
 ### The with stack
-The with stack is a manual stack which creates scoping by pointing entries at different
+The with stack is a manual stack of paths which point at different
 paths in the datastore. When python functions are called, variables which match their
 argument bindings are resolved as used as needed.  __Use nice parameter names!!__
 
@@ -121,18 +125,20 @@ Helpful commands that are informational.
  * _ns_      Where am I in the namespaces.
  * _ls_      list the contents of namespaces and datastore paths, (beginning with `/`).
  * _with_    Display the current With path and listing.  or push a new path on the with stack, or with a third argument, push a with, evaluate a command, then pop. 
+ * _ls-with  list the with stack.
  * _show_    Display a YAML tree of the current with node in the datastore 
    or datastore path.
+ * _show-with_ Display a list of YAML trees which are the _with stack_.
  * _help_    SPR help for namespaces and functions.
  * _pyhelp_  Python help for namespaces and functions.
  * _log/level debug_   -- This changes the SPR logging level to debug, it will show you lots of things.
  * _log/level info_    -- to return to normal.
 
-The SPR internals are also explorable if you look.
+The SPR internals are also explorable if you look. Everything is in the datastore.
 
 ### Help
 
-Help is automatic, and builtin. 
+Help is automatic, and built-in. 
 
 Everything in SPR requires documentation when defined.
 SPR help has context that python does not know. But Python help is awesome too, so both
