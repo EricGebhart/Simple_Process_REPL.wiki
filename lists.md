@@ -16,9 +16,9 @@ current with location.
 This is how _get_ works in the _particle io_ module. _Get_ returns a dictionary/map
 which is merged easily.
 
-The functions _nth_, _first_, _second_, _last_ and _reverse_ will allow for 
-the selection of items from a list. The _swap_ function will swap the last two items
-in the list. All but _swap_ will also work on strings.
+The functions _nth_, _first_, _second_, _last_, _reverse_, and dedup will allow for 
+the list manipulation. The _swap_ function will swap the last two items
+in the list. All but _swap_ and _dedup_ will also work on strings.
 
 _Set_ can be used to copy one list to another.
 

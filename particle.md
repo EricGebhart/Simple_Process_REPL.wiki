@@ -4,6 +4,8 @@
 The particle.io library is a thin interface to the 
 (particle.io cli)[https://docs.particle.io/reference/developer-tools/cli/#particle-usb].
 
+There is a command which will invoke your browser there.
+
 This will require javascript, npm, and dfu-utils to start. Follow their instructions
 for installation.
 
@@ -19,15 +21,16 @@ directory.
 
 There are a number of messages and other settings found in various places
 in the config. The with stack is created with all of these locations.
-The Particle name space has a function, _init-with_ to initialize
-a default _with stack_.
+The Particle name space has a function, _initialize_ to initialize
+a default _with stack_. This should be done only once per session.
 
-    pb/init-with 
+    pb/initialize
     as/flat-with
      
 on a fresh execution will show the data needed for everything.
 
-Once done, current _with_ will be */device*.  
+Once done, current _with_ will be */device* and it will have been
+set with empty device values by _pb/clear_.
 
 As the process progresses the data stored in */device* such as id, and path
 will be used by various functions.

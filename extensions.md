@@ -121,18 +121,15 @@ exist together.
 This is where more Libraries can be imported and new symbols and partial functions 
 can be defined.  As well as the YAML if desired.
 
-The Bar/QR extension is a good example of all of this. It only provides 3 public
-functions and it has state, configuration, and a couple of SPR symbol definitions,
+The Bar/QR extension is a good example of all of this. It only provides
+a few python functions some configuration, and some SPR symbol definitions,
 The files in the repo are: *bar_qr.py* and *bar_qr.spr* which has both spr and yaml
 combined.
 
 Here is the spr contents of *bar_qr.spr*. Notice it makes a new command `input-code`
-which is actually a dialog window in the _ui_ namespace. The value vector given
-is for _bar-QR/value_. So that is where the input dialog will put it's result.
+which is actually a dialog window in the _ui_ namespace. The result value is
+popped to value so that the next function will pick it up.
 
-The second function uses the newly defined `bq/input-code` along with another
-command ui/print-bcqr to create what appears to be a 2 step process called
-`print-codes`.
 
 ```
 '
@@ -166,9 +163,8 @@ config:
 
 def input-code
     "Dialog to get a string to encode to a bar or QR code"
-    ui/input-string-to bar-QR value
+    '
+    - ui/input-string
+    - pop results value
 
-def print-codes
-    "Dialogs to get a string, encode it, and print it as some number of Bar or QR codes."
-    bq/input-code ui/print-bcqr
 ```

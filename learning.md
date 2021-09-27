@@ -2,7 +2,7 @@
 The easiest way to understand this is system is by using the REPL. 
 It will show you how it works. `SPR -r` 
 
-_ls_, _show_ and _help_ are your best friends.
+_ls_, _show_, _help_ and pyhelp are your best friends.
 
 _with_ tells you where you are and moves you around to an extent..
 

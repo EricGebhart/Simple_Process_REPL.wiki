@@ -9,10 +9,6 @@ I created this, because, I think,  in the process of adding variable bindings
 I broke the old fashioned _do-list_. But I don't remember. It's been a tough
 summer with the concussion and cataractes and all.
  
-So I'm just going to leave this and see how it feels. It makes some nice things
-possible if it doesn't break stuff too.
-
- 
 Either way, here it is. __~__ causes the thing after to be expanded to it's value
 if it can be resolved.  
 

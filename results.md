@@ -7,9 +7,37 @@ The results stack will continually grow with results unless they are
 popped. Popping values into their names in the local with is as
 easy as: `pop results some_var_name`
 
+There is also, at the moment, a _last_result_ variable name,
+This was quite nice to use in the dedup-with code.
+
+Also notice the weirdness, which is that with is given a
+list in the end. In that case, _with_ will completely replace
+its self with the new list. It's an easy way to break SPR.
+
+```
+def dedupwith
+    "Remove duplicates from the with stack,
+     keeping the first entries found from the top down."
+    '
+    - with /tmp
+    - as/-get ~/_with_path_
+    - as/reverse ~_last_result_
+    - as/dedup ~_last_result_
+    # - as/rest ~_last_result_
+    - as/reverse ~_last_result_
+    - with ~_last_result_
+    - pop-with
+```
+
 To throw results away, just leave off the destination.
 
 `pop results`
+
+If the result is a map/dict then 
+
+`pop results .`
+
+will merge the results into the current _with_ path.
 
 if the results entry is a dictionary then that dictionary can be
 merged directly into the current with path with a destination of '.'.

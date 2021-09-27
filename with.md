@@ -359,11 +359,4 @@ SPR:> ls /
     readme                        
     foo                           
 
-SPR:> ls  /_with_
-    {'path': '/', 'vv': []}       
-
-SPR:> show  /_with_
-/_with_
-- path: /
-  vv: []
 ```

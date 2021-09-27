@@ -44,11 +44,13 @@ to do what you like, at particular steps of the process.
 
   
 ### Order of execution  
-  * Load module config - SPR-Defaults
+  * Load module config - SPR-Defaults, SPRconfig.yaml
 
   * core.py
 
-  * The Startup Hook defined in the configuration will run first
+  * The autoload defined will first be loaded.
+
+  * The Startup Hooks defined in the configuration will run.
 
   * The file given with -f will run next.
 
