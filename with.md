@@ -4,7 +4,7 @@ The __with__ construct in SPR is a bit like a let in lisp or a where in Haskell.
 
 I think of it as a flashlight that I can shine around in the data store tree.
 
-With is also a stack, which by default will be searched for variable resolution
+With is also a stack, which by default will be searched for parameter resolution
 when calling functions.
 
 The with stack is just a list of paths, They should all begin with /.
@@ -13,6 +13,9 @@ This makes it possible to use **~/_with_path_** for any operations on
 the current __with__ stack.
 The default is **/_with_**.  But it is possible to move it to other places,
 or swap them, since they are just SPR lists. They can be defined in yaml.
+
+Giving __with__ a list instead of a pathname will result in a complete replacement
+of the __with stack__. The __dedupwith__ function uses that functionality. 
 
  * `with foo`  Will push the path /foo onto the with stack
  * `pop-with`. Will pop the current with.
@@ -27,14 +30,15 @@ or swap them, since they are just SPR lists. They can be defined in yaml.
     left there.
 
  * `with` Will show the path and listing of the current _with_.
- * `as/-print-stack` will show the current _with_ stack
+ * `with <list>` will replace the current with stack with <list>.
+ * `as/show-with` will show the entire with stack as a list of data trees.
  * `ls ~/_with_path_` will also show the current _with_ stack.
  * `show` will show the current _with_ tree. 
 
 SPR will automatically bind python function parameters to their corresponding
 values from within the _with_. When parameters are provided, SPR will use those
 provided as their positional parameters, and will still build a kwargs map
-from the with if it has more to fill in.
+from the _with_ if it has more to fill in.
 
 Any inline YAML will automatically merge into the datastore tree at the current
 _with_ location.
@@ -47,6 +51,7 @@ This means that it's super easy to add data where you are.
 
 If a function has a return value, it will be pushed onto a _results_ stack within
 the _with_.  To move the results _somewhere/else_ `pop results somewhere/else`
+
 
 Paths without a leading **/** are relative to the setting of the _with_.
 When using set. Set also understands a leading **.** in a source to mean 
@@ -69,294 +74,147 @@ defaults and other things.
 
 ## Patterns
 
-For now, There are with-<ns>, initialize and clear functions in various
+For now, There are *with-<xx>*, *initialize* and *clear* functions in various
 name spaces which set up a desirable _with_ stack and workspace for a given 
-module. From there, using a clean space as a workspace with excursions
-to other paths seems to work really nicely.
+module. Use help on each namespace to understand what is there.
+Once a complete default stack is built for the functionality desired,
+Add one more empty space to work in. Using a clean space as a workspace 
+with excursions to other paths seems to work really nicely.
 
-The ability to move the stack around is new, so on verra.
+_dedupwith_ can help clean up the _with_ stack if there are repeating paths
+in the stack. 
+
+This helps. in this statement, /my/tmp/spot will be put
+on the stack, and maybe it has stuff, do-this-thing is called,
+and the results stack there, because of the _'.'_ is popped to _spot-result_ in the
+original/calling _with_ path.
+
+    with /my/tmp/spot do-this-thing .spot-result
+    
+    
+The ability to move the stack around and manipulate it is new, on verra.
 
 
-Initialize is meant to be used once, so is best used in the 
-exec startup hooks. Otherwise the with stack could get unnecessarily deep.
+__Initialize__ that is in various modules is meant to be used once, 
+so is best used in the exec startup hooks. Otherwise the with stack 
+could get unnecessarily deep.
 
 
-## Examples.
-Here is a simple example showing how variable resolution can scope.
-
-```
- with stack scoping. cli/msg looks through to find a value for msg.
-# a local _with_ var can be referenced with . as a prefix.
-
-SPR> show
-
-/baz
-nomsg: this is baz
-
-SPR> as/-print-stack
-
-/baz
-/bar
-/testfoo
-/foo
-/home
-/
-
-SPR> cli/msg
-
-this is bar
-Press any key to continue;
-
-SPR> set msg .nomsg
-
-SPR> show
-
-/baz
-msg: this is baz
-nomsg: this is baz
-
-SPR> cli/msg
-
-this is baz
-Press any key to continue;
-
-SPR> set msg /foo/msg
-
-this is my message. Hello.
-
-SPR> show
-
-/baz
-msg: this is my message. Hello.
-nomsg: this is baz
-
-SPR> cli/msg
-
-this is my message. Hello.
-Press any key to continue;
-
-SPR> set foobar /foo
-
-SPR> show
-/baz
-foobar:
-  bar: cli/msg /foo/msg
-  baz:
-  - cli/msg /foo/msg
-  - cli/msg "Hello from the middle"
-  msg: this is my message. Hello.
-msg: this is my message. Hello.
-nomsg: this is baz
+## Simple Session.
 
 ```
-
-Another example session..
-
-```
-SPR:> with /bar
-/bar
--------------------------
-Is Empty.
-
-SPR:> '
-YAML...>msg: "this is my message"
-YAML...>
-
-SPR:> with
-/bar
--------------------------
-    msg                           
-
 SPR:> show
-/bar
-----------------------
-msg: this is my message
+/home
+msg: hello, welcome home.
 
-SPR:> help cli/msg
 
-SPR Help
-=============================================
+SPR:> ui/with-ui
+/config/dialogs
+-------------------------
+    title                         
+    msg                           
+    yn_msg                        
+    yn_fail_msg                   
+    plugin_start                  
+    ready_to_test                 
+    ready_to_flash                
+    process_failed                
+    process_success               
+    process_finish                
+    continue                      
+    input_please                  
+    input_regex                   
+    input_is_correct              
+    input_must                    
+    hellomsg                      
+/config/print_commands
+-------------------------
+    menu_msg                      
+    Linux                         
+    Windows                       
+    Darwin                        
 
-cli/msg(msg)        
-
-Signature Map: {'msg': None}                           
-----------------
-Display a message on the cli and wait for input.
+SPR:> ls-with
+    /                             
+    /home                         
+    /config/dialogs               
+    /config/print_commands        
 
 SPR:> cli/msg
-this is my message
+Just in case msg is empty.
 Press any key to continue;
 
-SPR:> pop-with
-
-```
-
-## A session.
-
-Here is the continuation of that session, to show the _with_ stack
-and how it works.
-
-
-```
-SPR:> with
-/foo
+SPR:> with /home
+/home
 -------------------------
-    mymsg                         
     msg                           
 
-SPR:> help with
-
-SPR Help
-=============================================
-
- with                
---------------
-"Set or show the current with path."
-    Type: partial
-    Source: [as/-with]
-
-  --- Derived from: ---
-
-    as/-with(path=None) 
-    ----------------
-    
-    Show the current 'With' path or if a path is given,
-    Push a Yaml datastore path onto the 'with' stack.
-
-    If it is not yet there, it will appear when someone sets something.
-    
-
-SPR:> ls as
-
-as         Simple_Process_REPL.appstate: 
----------------------------------------------
-"Application State functionality"
-   -print-stack()                
-   -show-with()                  
-   -with(path=None)              
-   archive-log(new_name)         
-   eval-default-process()        
-   help()                        
-   load-config(filename)         
-   load-pkg-resource(package, filename)
-   load-yaml(yaml_file)          
-   merge-yaml(y)                 
-   pop(path, destination=None)   
-   pop-with()                    
-   push(set_path, fromv)         
-   reset-device()                
-   save-config(filename)         
-   set(set_path, fromv)          
-   set-in(*keys)                 
-   show(pathname='/')            
-   sync-functions()              
-
-SPR:> as/-print-stack
-/foo
-/readme
-/
-
-SPR:> as/-show-with
-/foo
-----------------------
-/foo
-msg: This is another message to say hello.
-mymsg: '"Hello World"'
-
-
-SPR:> with
-/foo
--------------------------
-    mymsg                         
-    msg                           
-
-SPR:> ls /foo
-    mymsg                         
-    msg                           
-
-SPR:> as/-print-stack
-/foo
-/readme
-/
-
-SPR:> pop-with
-
-SPR:> as/-print-stack
-/readme
-/
-
-SPR:> with foo cli/msg
-This is another message to say hello.
+SPR:> cli/msg
+hello, welcome home.
 Press any key to continue;
 
+SPR:> ls-with
+    /                             
+    /home                         
+    /config/dialogs               
+    /config/print_commands        
+    /home                         
 
-SPR:> with
-/readme
+SPR:> dedupwith
+/tmp
 -------------------------
-    package                       
-    filename                      
-    url                           
-    title                         
+   Is Empty.
+/tmp
+-------------------------
     results                       
-    markdown                      
-    html                          
+    _last_result_                 
 
-SPR:> pop-with
+SPR:> ls-with
+    /                             
+    /config/dialogs               
+    /config/print_commands        
+    /home                         
 
-SPR:> as/-print-stack
-/
+SPR:> as/show-with
+/config/dialogs
+continue: Ready to Continue ?
+hellomsg: You have received this message because your autoexec attribute is set to
+  'hello' or None, or can't be found. Maybe make some new commands to create some
+  processes. When you get a command you want to run automatically set autoexec exec/autoexec
+  in the config file to it's name. Here are the commands the interpreter currently
+  recognizes.
+input_is_correct: This entry is correct ?
+input_must: 'Entry must match regex:'
+input_please: Please input Something.
+input_regex: ^\d{8}$
+msg: Just in case msg is empty.
+plugin_start: Plug in a new device, press OK to start
+process_failed: Process Failed!
+process_finish: Turn the Power Switch Off and Disconnect the Battery and USB.
+process_success: Process Succeeded!
+ready_to_flash: Ready to flash.
+ready_to_test: Ready to test.
+title: The Simple Process REPL
+yn_fail_msg: 'This fails if you do not say yes. ? Y/N: '
+yn_msg: 'Did you expect this message? Y/N: '
 
-SPR:> with
-/
--------------------------
-    config                        
-    args                          
-    defaults                      
-    platform                      
-    _with_                        
-    _Root_                        
-    device                        
-    network                       
-    markdown                      
-    readme                        
-    foo                           
+/config/print_commands
+Darwin:
+  brother: brother_ql -m QL-700 -p usb://04f9:2042 print -l 29 %s
+  default: echo "Sorry I dont know how to print this %s"
+Linux:
+  brother: brother_ql -m QL-700 -p usb://04f9:2042 print -l 29 %s
+  default: echo "Sorry I dont know how to print this %s"
+Windows:
+  brother: brother_ql -m QL-700 -p usb://04f9:2042 print -l 29 %s
+  default: echo "Sorry I dont know how to print this %s"
+menu_msg: Please choose a printer command
 
-SPR:> ls foo
-Unkown Symbol: foo
-'NoneType' object is not subscriptable
-
-SPR:> ls /foo
-    mymsg                         
-    msg                           
-
-SPR:> show /foo
-/foo
-msg: This is another message to say hello.
-mymsg: '"Hello World"'
-
+/home
+msg: hello, welcome home.
 ```
 
-## Internals.
 
-Because of the _with_ stack, there is now stack and list capabilities. _With_
-should be refactored to be written in spr instead of python. 
-That would then cause the pop-with function to go away, as the regular
-_pop_ could do it.  Maybe it already can since the internal with stack is
-surfaced in the appstate. Need to check, ah, works already. Should be prettier.
-See below.
 
-```
-SPR:> ls /
-    config                        
-    args                          
-    defaults                      
-    platform                      
-    _with_                        
-    _Root_                        
-    device                        
-    network                       
-    markdown                      
-    readme                        
-    foo                           
 
-```
+
