@@ -1,19 +1,22 @@
 # Welcome to the Simple_Process_REPL wiki!
 
-The Simple Process Repl is a tool to create highly configurable,
+The Simple Process Repl is a glue tool to create highly configurable,
 application process' that are are self documenting,
-easy to create and maintain. 
+easy to create and maintain. All while tapping into python modules available
+in the world.
 
 It is a list processor with logging, error handling, integrated help,
-and YAML configuration. It has namespaces and can import any python 
-module. A final application might consist entirely of a YAML 
+an extensible configuration in YAML. It has namespaces and can import any python 
+module. Function parameters are automatically found and bound if not
+provided at call time.
+A final application might consist entirely of a YAML 
 configuration file and a pip installable python module.
 
-Code is data, data is code.  SPR has no real syntax other than white space,
-the use of /, .'s for paths.  Which is technically syntax, even if very common.
+Code is data, data is code.  SPR has no real syntax other YAML and white space.
+There is the use of /, .'s for paths which is technically syntax, even if very common.
 __~__ will expand values in place, __`__ will protect them.
 
-Data can be specified using YAML, just like in the configuration files.
+Data is specified in the code using YAML, just like in the configuration files.
 
 There are a million snippets of python code out there that do just about
 anything. SPR allows you to easily, use, create, and re-use those things,
@@ -171,7 +174,7 @@ pop back to where we were... we get a results stack everywhere we go.
 
 Msg is for ui/input-string, Which we could just as easily coded as
 
-`ui/input-string Input a value to encode`
+`ui/input-string "Input a value to encode" "My title"`
 
 But since we need other stuff, might as well just put it in the data.
 `pop result` moves the generated code from the results stack to _value_.
@@ -190,6 +193,7 @@ value : null
 codetype : barcode
 # codetype : QR-code
 msg: Input a value to encode.
+title: ui input string needs a title. 
 
 
 ui/input-string
